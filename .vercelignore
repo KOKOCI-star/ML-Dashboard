@@ -1,0 +1,10 @@
+.venv
+venvvenv
+venv
+data/
+__pycache__/
+*.pyc
+*.ipynb
+test_api.py
+train_models.py
+requirements-train.txt

@@ -70,6 +70,8 @@ async def lifespan(app: FastAPI):
     yield
 
 
+load_artifacts()
+
 app = FastAPI(
     title="AgroControl ML Dashboard API",
     description="API Machine Learning terintegrasi untuk Classification (Dry Bean), Clustering (Air Quality), dan Regression (UMKM).",
