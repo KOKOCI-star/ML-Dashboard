@@ -1,0 +1,3 @@
+*.venv/
+venvvenv/
+__pycache__/

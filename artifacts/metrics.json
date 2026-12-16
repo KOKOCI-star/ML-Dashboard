@@ -1,0 +1,2770 @@
+{
+  "classification": {
+    "best_scenario": "Original Decision Tree",
+    "raw_rows": 13611,
+    "clean_rows": 13543,
+    "duplicates_removed": 68,
+    "train_rows": 10834,
+    "test_rows": 2709,
+    "features": [
+      "Area",
+      "Perimeter",
+      "MajorAxisLength",
+      "MinorAxisLength",
+      "AspectRation",
+      "Eccentricity",
+      "ConvexArea",
+      "EquivDiameter",
+      "Extent",
+      "Solidity",
+      "roundness",
+      "Compactness",
+      "ShapeFactor1",
+      "ShapeFactor2",
+      "ShapeFactor3",
+      "ShapeFactor4"
+    ],
+    "classes": [
+      "BARBUNYA",
+      "BOMBAY",
+      "CALI",
+      "DERMASON",
+      "HOROZ",
+      "SEKER",
+      "SIRA"
+    ],
+    "experiments": [
+      {
+        "scenario": "Original Decision Tree",
+        "features_count": 16,
+        "train_rows": 10834,
+        "accuracy": 0.8955,
+        "precision_macro": 0.9094,
+        "recall_macro": 0.9104,
+        "f1_macro": 0.9098,
+        "is_best": true
+      },
+      {
+        "scenario": "Random Over Sampling",
+        "features_count": 16,
+        "train_rows": 19859,
+        "accuracy": 0.887,
+        "precision_macro": 0.9038,
+        "recall_macro": 0.905,
+        "f1_macro": 0.9043,
+        "is_best": false
+      },
+      {
+        "scenario": "Original + Chi-Square",
+        "features_count": 10,
+        "train_rows": 10834,
+        "accuracy": 0.8789,
+        "precision_macro": 0.894,
+        "recall_macro": 0.8914,
+        "f1_macro": 0.8925,
+        "is_best": false
+      },
+      {
+        "scenario": "Balancing + Chi-Square",
+        "features_count": 10,
+        "train_rows": 19859,
+        "accuracy": 0.8723,
+        "precision_macro": 0.8851,
+        "recall_macro": 0.8846,
+        "f1_macro": 0.8848,
+        "is_best": false
+      }
+    ],
+    "confusion_matrix": {
+      "labels": [
+        "BARBUNYA",
+        "BOMBAY",
+        "CALI",
+        "DERMASON",
+        "HOROZ",
+        "SEKER",
+        "SIRA"
+      ],
+      "matrix": [
+        [
+          237,
+          0,
+          18,
+          1,
+          0,
+          4,
+          5
+        ],
+        [
+          0,
+          104,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          18,
+          0,
+          297,
+          0,
+          6,
+          2,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          639,
+          2,
+          11,
+          57
+        ],
+        [
+          5,
+          0,
+          12,
+          5,
+          343,
+          0,
+          7
+        ],
+        [
+          4,
+          0,
+          1,
+          13,
+          0,
+          380,
+          8
+        ],
+        [
+          5,
+          0,
+          4,
+          61,
+          9,
+          22,
+          426
+        ]
+      ]
+    },
+    "classification_report": [
+      {
+        "class": "BARBUNYA",
+        "precision": 0.881,
+        "recall": 0.8943,
+        "f1_score": 0.8876,
+        "support": 265
+      },
+      {
+        "class": "BOMBAY",
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 104
+      },
+      {
+        "class": "CALI",
+        "precision": 0.8946,
+        "recall": 0.911,
+        "f1_score": 0.9027,
+        "support": 326
+      },
+      {
+        "class": "DERMASON",
+        "precision": 0.8887,
+        "recall": 0.9013,
+        "f1_score": 0.895,
+        "support": 709
+      },
+      {
+        "class": "HOROZ",
+        "precision": 0.9528,
+        "recall": 0.922,
+        "f1_score": 0.9372,
+        "support": 372
+      },
+      {
+        "class": "SEKER",
+        "precision": 0.9069,
+        "recall": 0.936,
+        "f1_score": 0.9212,
+        "support": 406
+      },
+      {
+        "class": "SIRA",
+        "precision": 0.8419,
+        "recall": 0.8083,
+        "f1_score": 0.8248,
+        "support": 527
+      }
+    ],
+    "macro_avg": {
+      "precision": 0.9094,
+      "recall": 0.9104,
+      "f1-score": 0.9098,
+      "support": 2709.0
+    },
+    "weighted_avg": {
+      "precision": 0.8954,
+      "recall": 0.8955,
+      "f1-score": 0.8953,
+      "support": 2709.0
+    },
+    "accuracy": 0.8955,
+    "class_distribution": {
+      "DERMASON": 3546,
+      "SIRA": 2636,
+      "SEKER": 2027,
+      "HOROZ": 1860,
+      "CALI": 1630,
+      "BARBUNYA": 1322,
+      "BOMBAY": 522
+    }
+  },
+  "clustering": {
+    "raw_rows": 9357,
+    "clean_rows": 6941,
+    "n_clusters": 3,
+    "features": [
+      "CO(GT)",
+      "PT08.S1(CO)",
+      "C6H6(GT)",
+      "PT08.S2(NMHC)",
+      "NOx(GT)",
+      "PT08.S3(NOx)",
+      "NO2(GT)",
+      "PT08.S4(NO2)",
+      "PT08.S5(O3)",
+      "T",
+      "RH",
+      "AH"
+    ],
+    "k_evaluations": [
+      {
+        "k": 2,
+        "inertia": 51792.07,
+        "silhouette": 0.3307,
+        "davies_bouldin": 1.1835,
+        "calinski_harabasz": 4220.3
+      },
+      {
+        "k": 3,
+        "inertia": 42242.17,
+        "silhouette": 0.2425,
+        "davies_bouldin": 1.3701,
+        "calinski_harabasz": 3371.09
+      },
+      {
+        "k": 4,
+        "inertia": 36009.85,
+        "silhouette": 0.2374,
+        "davies_bouldin": 1.2527,
+        "calinski_harabasz": 3036.18
+      },
+      {
+        "k": 5,
+        "inertia": 32021.68,
+        "silhouette": 0.2183,
+        "davies_bouldin": 1.2877,
+        "calinski_harabasz": 2776.34
+      },
+      {
+        "k": 6,
+        "inertia": 29365.26,
+        "silhouette": 0.2124,
+        "davies_bouldin": 1.3416,
+        "calinski_harabasz": 2547.11
+      },
+      {
+        "k": 7,
+        "inertia": 26981.83,
+        "silhouette": 0.2082,
+        "davies_bouldin": 1.3042,
+        "calinski_harabasz": 2411.85
+      },
+      {
+        "k": 8,
+        "inertia": 24875.56,
+        "silhouette": 0.2143,
+        "davies_bouldin": 1.2574,
+        "calinski_harabasz": 2325.87
+      }
+    ],
+    "final_metrics": {
+      "k": 3,
+      "inertia": 42242.17,
+      "silhouette": 0.2425,
+      "davies_bouldin": 1.3701,
+      "calinski_harabasz": 3371.09
+    },
+    "label_map": {
+      "0": "Polusi Rendah",
+      "1": "Polusi Sedang",
+      "2": "Polusi Tinggi"
+    },
+    "cluster_profiles": [
+      {
+        "category": "Polusi Rendah",
+        "category_en": "Low Pollution",
+        "count": 2609,
+        "means": {
+          "CO(GT)": 1.21,
+          "PT08.S1(CO)": 959.47,
+          "C6H6(GT)": 4.65,
+          "PT08.S2(NMHC)": 729.47,
+          "NOx(GT)": 167.33,
+          "PT08.S3(NOx)": 1001.89,
+          "NO2(GT)": 97.73,
+          "PT08.S4(NO2)": 1126.0,
+          "PT08.S5(O3)": 780.78,
+          "T": 11.6,
+          "RH": 52.61,
+          "AH": 0.73
+        }
+      },
+      {
+        "category": "Polusi Sedang",
+        "category_en": "Medium Pollution",
+        "count": 2490,
+        "means": {
+          "CO(GT)": 1.84,
+          "PT08.S1(CO)": 1086.06,
+          "C6H6(GT)": 9.83,
+          "PT08.S2(NMHC)": 959.63,
+          "NOx(GT)": 151.3,
+          "PT08.S3(NOx)": 806.62,
+          "NO2(GT)": 96.44,
+          "PT08.S4(NO2)": 1594.74,
+          "PT08.S5(O3)": 966.94,
+          "T": 25.18,
+          "RH": 41.68,
+          "AH": 1.24
+        }
+      },
+      {
+        "category": "Polusi Tinggi",
+        "category_en": "High Pollution",
+        "count": 1842,
+        "means": {
+          "CO(GT)": 4.03,
+          "PT08.S1(CO)": 1392.92,
+          "C6H6(GT)": 19.91,
+          "PT08.S2(NMHC)": 1281.54,
+          "NOx(GT)": 503.05,
+          "PT08.S3(NOx)": 568.74,
+          "NO2(GT)": 160.31,
+          "PT08.S4(NO2)": 1723.24,
+          "PT08.S5(O3)": 1572.84,
+          "T": 16.43,
+          "RH": 53.33,
+          "AH": 1.0
+        }
+      }
+    ],
+    "cluster_distribution": {
+      "Polusi Rendah": 2609,
+      "Polusi Sedang": 2490,
+      "Polusi Tinggi": 1842
+    },
+    "pca_explained_variance": [
+      57.59,
+      20.7
+    ],
+    "pca_points": [
+      {
+        "x": -3.197,
+        "y": -1.446,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.133,
+        "y": -2.757,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.379,
+        "y": -0.264,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.821,
+        "y": -0.195,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.07,
+        "y": -1.341,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.422,
+        "y": -1.961,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.711,
+        "y": -2.405,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.767,
+        "y": -0.098,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.75,
+        "y": -1.887,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.502,
+        "y": -0.092,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.609,
+        "y": -0.85,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.139,
+        "y": -1.652,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.438,
+        "y": -0.517,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.114,
+        "y": 0.518,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.7,
+        "y": -2.043,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.788,
+        "y": -2.092,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.477,
+        "y": -0.146,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.964,
+        "y": -0.742,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -4.71,
+        "y": -1.978,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.051,
+        "y": -2.426,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.128,
+        "y": -0.31,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.843,
+        "y": -2.439,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.952,
+        "y": -2.853,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.96,
+        "y": -0.938,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.726,
+        "y": 0.913,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.632,
+        "y": -0.88,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.965,
+        "y": -0.489,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.103,
+        "y": -0.323,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.479,
+        "y": -1.806,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.194,
+        "y": -1.022,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.37,
+        "y": -0.118,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.798,
+        "y": -1.148,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -5.465,
+        "y": -1.071,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.539,
+        "y": -2.243,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.352,
+        "y": -1.896,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.209,
+        "y": -1.255,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.336,
+        "y": -2.39,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.905,
+        "y": 0.84,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.73,
+        "y": -2.039,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.393,
+        "y": -2.079,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.673,
+        "y": -2.174,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.519,
+        "y": -1.544,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -5.013,
+        "y": -2.004,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.086,
+        "y": -2.258,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.518,
+        "y": -1.535,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.068,
+        "y": -0.025,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.699,
+        "y": 0.893,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.05,
+        "y": -0.859,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.112,
+        "y": -0.383,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.153,
+        "y": -2.272,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.816,
+        "y": -0.803,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.28,
+        "y": 0.203,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.002,
+        "y": -1.557,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.827,
+        "y": 0.324,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.005,
+        "y": -2.523,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -5.0,
+        "y": -0.204,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.58,
+        "y": -1.807,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.792,
+        "y": 2.102,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.169,
+        "y": -2.136,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.725,
+        "y": -2.404,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.873,
+        "y": 0.546,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.053,
+        "y": -2.528,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.724,
+        "y": -1.83,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.476,
+        "y": 0.246,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.814,
+        "y": -2.287,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.498,
+        "y": -1.599,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.34,
+        "y": 0.444,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.527,
+        "y": -0.667,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.15,
+        "y": 0.878,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.92,
+        "y": -2.197,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.379,
+        "y": -0.899,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.684,
+        "y": -0.687,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.043,
+        "y": -0.655,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.255,
+        "y": -1.405,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.086,
+        "y": -0.902,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.535,
+        "y": 1.419,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.081,
+        "y": -2.166,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.163,
+        "y": -2.519,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.871,
+        "y": -1.251,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.741,
+        "y": 0.441,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.125,
+        "y": -1.635,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.559,
+        "y": -1.597,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.329,
+        "y": -1.566,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.777,
+        "y": -0.158,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.667,
+        "y": 0.254,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.211,
+        "y": -0.608,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.388,
+        "y": -2.077,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.6,
+        "y": -2.063,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.882,
+        "y": -1.802,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.223,
+        "y": -1.668,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.208,
+        "y": -0.625,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.226,
+        "y": -1.071,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.729,
+        "y": 0.716,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.184,
+        "y": -2.391,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.539,
+        "y": -2.315,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.539,
+        "y": -0.442,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.495,
+        "y": -2.053,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.437,
+        "y": -1.945,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.666,
+        "y": -2.397,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.275,
+        "y": -0.17,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -4.349,
+        "y": -0.619,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.52,
+        "y": -1.215,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -4.878,
+        "y": -1.936,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.542,
+        "y": -1.543,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -5.263,
+        "y": -1.865,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.606,
+        "y": -0.285,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.323,
+        "y": 0.207,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.336,
+        "y": -0.673,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.001,
+        "y": 1.058,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.214,
+        "y": -1.365,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.568,
+        "y": -0.809,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.742,
+        "y": 0.497,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.874,
+        "y": 0.122,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.186,
+        "y": -1.465,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.87,
+        "y": -0.113,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.723,
+        "y": 0.293,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.149,
+        "y": -0.064,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.995,
+        "y": 0.453,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.248,
+        "y": -2.426,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.581,
+        "y": -2.512,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.874,
+        "y": -0.813,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.452,
+        "y": -0.592,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.279,
+        "y": -1.312,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.214,
+        "y": 0.035,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.869,
+        "y": -2.288,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.393,
+        "y": -1.979,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.608,
+        "y": -1.43,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.965,
+        "y": -2.197,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.058,
+        "y": -2.327,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.514,
+        "y": -1.81,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.089,
+        "y": -1.29,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.184,
+        "y": -2.421,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": 0.129,
+        "y": -1.071,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.595,
+        "y": -2.286,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.995,
+        "y": -0.959,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -4.203,
+        "y": 1.305,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.25,
+        "y": 0.598,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -2.281,
+        "y": -1.676,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.34,
+        "y": 1.232,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.665,
+        "y": -1.585,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.087,
+        "y": -2.606,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.786,
+        "y": -0.103,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.387,
+        "y": -0.07,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.344,
+        "y": -0.283,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.358,
+        "y": 1.07,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.307,
+        "y": -1.104,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.813,
+        "y": -2.123,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -4.112,
+        "y": -0.583,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -3.627,
+        "y": -0.263,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -1.839,
+        "y": -0.116,
+        "category": "Polusi Rendah"
+      },
+      {
+        "x": -0.139,
+        "y": 1.14,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.079,
+        "y": 0.862,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.263,
+        "y": 3.086,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.282,
+        "y": 0.488,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.951,
+        "y": 2.268,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.065,
+        "y": 2.467,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.217,
+        "y": -0.468,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.308,
+        "y": 1.266,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.081,
+        "y": 1.498,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.355,
+        "y": 0.525,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.565,
+        "y": -0.167,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.767,
+        "y": 0.729,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.56,
+        "y": 1.222,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.373,
+        "y": 0.136,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.348,
+        "y": 1.6,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.517,
+        "y": 1.531,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.23,
+        "y": 0.631,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.422,
+        "y": 2.717,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.49,
+        "y": 2.817,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.922,
+        "y": 0.661,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.356,
+        "y": 0.301,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.671,
+        "y": 1.7,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.058,
+        "y": 1.44,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.852,
+        "y": 2.1,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.288,
+        "y": 0.939,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.058,
+        "y": -0.305,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.672,
+        "y": 2.239,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.112,
+        "y": 1.09,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.65,
+        "y": 1.895,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.223,
+        "y": 1.181,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -3.195,
+        "y": 2.993,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.946,
+        "y": 2.596,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.42,
+        "y": 2.122,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.853,
+        "y": 1.569,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.177,
+        "y": 2.36,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 2.213,
+        "y": 2.529,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.525,
+        "y": 1.825,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.686,
+        "y": 0.129,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.618,
+        "y": 2.455,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.472,
+        "y": 2.083,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.145,
+        "y": 1.648,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.051,
+        "y": 2.658,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.538,
+        "y": 1.328,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.242,
+        "y": 1.61,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.694,
+        "y": 2.539,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.955,
+        "y": 0.917,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.266,
+        "y": 2.771,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.116,
+        "y": 1.055,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.941,
+        "y": 1.283,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.63,
+        "y": 2.503,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.342,
+        "y": 1.564,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.319,
+        "y": 0.192,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.153,
+        "y": 0.818,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.735,
+        "y": 1.835,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.466,
+        "y": -0.148,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.806,
+        "y": 0.875,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.085,
+        "y": 1.999,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.908,
+        "y": 1.603,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.203,
+        "y": 1.517,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.182,
+        "y": 2.608,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.259,
+        "y": 0.543,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.658,
+        "y": 2.324,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.245,
+        "y": 0.773,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.167,
+        "y": 1.694,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.347,
+        "y": 2.221,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.129,
+        "y": 2.09,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.183,
+        "y": 2.009,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.874,
+        "y": 1.435,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.01,
+        "y": 2.325,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 2.095,
+        "y": 2.727,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.618,
+        "y": 2.607,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.339,
+        "y": 0.458,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.664,
+        "y": 1.8,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.05,
+        "y": 1.138,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.875,
+        "y": 1.902,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.911,
+        "y": 1.343,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.618,
+        "y": 2.006,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.714,
+        "y": 2.688,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.918,
+        "y": 0.559,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.66,
+        "y": 2.072,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.163,
+        "y": -0.895,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.764,
+        "y": 1.138,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 2.082,
+        "y": 2.323,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.3,
+        "y": 1.13,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.457,
+        "y": 2.336,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.337,
+        "y": 0.115,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.873,
+        "y": 1.987,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.349,
+        "y": 2.335,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.056,
+        "y": -0.113,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.805,
+        "y": 3.033,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.324,
+        "y": 1.262,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.512,
+        "y": 0.57,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.52,
+        "y": 2.849,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.12,
+        "y": 1.067,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.958,
+        "y": 1.83,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.549,
+        "y": 1.11,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.156,
+        "y": 0.685,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.97,
+        "y": 1.481,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.294,
+        "y": 1.206,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.679,
+        "y": 0.069,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.67,
+        "y": 2.265,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.311,
+        "y": 1.301,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.969,
+        "y": 2.634,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.897,
+        "y": 0.515,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.47,
+        "y": 2.739,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.048,
+        "y": 0.292,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.988,
+        "y": 2.265,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.144,
+        "y": 0.984,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.049,
+        "y": 2.023,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.668,
+        "y": 1.512,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.196,
+        "y": 1.331,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.772,
+        "y": 0.534,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -2.188,
+        "y": 1.254,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.007,
+        "y": 0.816,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -3.179,
+        "y": 1.776,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.186,
+        "y": 2.374,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.218,
+        "y": 0.609,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.727,
+        "y": -0.928,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.165,
+        "y": 0.416,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.723,
+        "y": 0.649,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.979,
+        "y": 1.556,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.749,
+        "y": 2.385,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.101,
+        "y": 0.846,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.409,
+        "y": 1.25,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.405,
+        "y": 0.68,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.579,
+        "y": 1.494,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.47,
+        "y": 1.003,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.506,
+        "y": 0.443,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.066,
+        "y": 1.511,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.36,
+        "y": 0.712,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.119,
+        "y": 2.106,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.585,
+        "y": 0.379,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.024,
+        "y": 0.982,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.582,
+        "y": 1.324,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.958,
+        "y": 1.239,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.711,
+        "y": 1.049,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.176,
+        "y": 3.193,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.567,
+        "y": 2.441,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.11,
+        "y": 2.116,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.463,
+        "y": 1.653,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.146,
+        "y": 1.717,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 1.645,
+        "y": 2.578,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.179,
+        "y": 1.064,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -1.049,
+        "y": 1.66,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.307,
+        "y": 1.59,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.776,
+        "y": 0.094,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.978,
+        "y": 1.039,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.124,
+        "y": 0.459,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": -0.368,
+        "y": 1.74,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 0.4,
+        "y": 3.135,
+        "category": "Polusi Sedang"
+      },
+      {
+        "x": 2.142,
+        "y": -2.316,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.249,
+        "y": -0.884,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.714,
+        "y": 2.001,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.994,
+        "y": -0.817,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.151,
+        "y": -1.816,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.775,
+        "y": -1.193,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.357,
+        "y": 1.019,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.198,
+        "y": 0.734,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.241,
+        "y": 1.123,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.088,
+        "y": 0.554,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.009,
+        "y": -2.417,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.41,
+        "y": -1.25,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.769,
+        "y": 0.51,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.087,
+        "y": -2.626,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.651,
+        "y": 2.473,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.397,
+        "y": 1.244,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.76,
+        "y": 0.63,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.19,
+        "y": -1.955,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.285,
+        "y": -1.179,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.774,
+        "y": -0.13,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.408,
+        "y": -1.228,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.014,
+        "y": 0.465,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.968,
+        "y": 2.175,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.008,
+        "y": -2.067,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.239,
+        "y": 1.574,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.565,
+        "y": -1.975,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.482,
+        "y": -0.276,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.378,
+        "y": 0.787,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.115,
+        "y": 1.587,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 9.352,
+        "y": 1.644,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.635,
+        "y": 1.892,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.009,
+        "y": -0.717,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 8.26,
+        "y": -2.813,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.566,
+        "y": -3.038,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.203,
+        "y": -2.331,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.791,
+        "y": -1.1,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.786,
+        "y": -1.329,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.113,
+        "y": -1.626,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.354,
+        "y": 0.272,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.368,
+        "y": 2.568,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.505,
+        "y": -1.241,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.222,
+        "y": 0.985,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.093,
+        "y": 0.72,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.274,
+        "y": -2.188,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.19,
+        "y": -2.3,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.612,
+        "y": 2.164,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.889,
+        "y": -0.639,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.52,
+        "y": 1.487,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 0.905,
+        "y": -0.749,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.168,
+        "y": -1.958,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.66,
+        "y": -0.842,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 9.596,
+        "y": 1.512,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.58,
+        "y": -0.395,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.681,
+        "y": 1.441,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.53,
+        "y": 0.579,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.041,
+        "y": -2.107,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.364,
+        "y": -0.621,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.323,
+        "y": -0.302,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.59,
+        "y": 0.407,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.695,
+        "y": -1.421,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.986,
+        "y": -0.863,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.698,
+        "y": 0.401,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.044,
+        "y": -1.352,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.434,
+        "y": -1.247,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.758,
+        "y": 0.644,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.797,
+        "y": 0.447,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.116,
+        "y": 1.255,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.153,
+        "y": -1.438,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.575,
+        "y": -1.16,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.576,
+        "y": -0.173,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.24,
+        "y": 0.225,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.321,
+        "y": -1.565,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.998,
+        "y": 1.213,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.923,
+        "y": 0.66,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.677,
+        "y": 0.811,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.37,
+        "y": 0.169,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.609,
+        "y": -1.163,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.165,
+        "y": 1.614,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.6,
+        "y": 1.353,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.735,
+        "y": 0.223,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.507,
+        "y": 1.096,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.802,
+        "y": 1.348,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.672,
+        "y": -3.203,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.588,
+        "y": -1.635,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.985,
+        "y": 0.022,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.179,
+        "y": 0.888,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.714,
+        "y": -2.48,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.953,
+        "y": -1.68,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.404,
+        "y": -2.243,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.548,
+        "y": -0.343,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.398,
+        "y": -2.113,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.226,
+        "y": -2.537,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.118,
+        "y": 1.635,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.701,
+        "y": -0.993,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.982,
+        "y": 1.227,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.34,
+        "y": 1.227,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.393,
+        "y": 1.434,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.063,
+        "y": -0.954,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.665,
+        "y": 0.986,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.948,
+        "y": 1.071,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.002,
+        "y": -2.182,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.544,
+        "y": -1.092,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.921,
+        "y": -2.155,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.578,
+        "y": 1.655,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.093,
+        "y": 0.873,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.323,
+        "y": -2.454,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.883,
+        "y": -2.289,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.255,
+        "y": -1.122,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 8.22,
+        "y": -1.468,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.823,
+        "y": 2.123,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.989,
+        "y": 2.177,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.945,
+        "y": 1.183,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.492,
+        "y": -0.343,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.16,
+        "y": 1.441,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.794,
+        "y": 0.349,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.013,
+        "y": -1.186,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.033,
+        "y": -2.583,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.567,
+        "y": 1.153,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 8.412,
+        "y": 1.139,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.22,
+        "y": 0.798,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.852,
+        "y": -0.029,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.325,
+        "y": 0.868,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.351,
+        "y": -1.769,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.193,
+        "y": -0.629,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.886,
+        "y": 1.137,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.033,
+        "y": 1.083,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.201,
+        "y": 1.471,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 7.488,
+        "y": -0.986,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.591,
+        "y": -1.757,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 6.757,
+        "y": 2.277,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.152,
+        "y": -1.194,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.128,
+        "y": -1.833,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.224,
+        "y": -2.415,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.764,
+        "y": 1.185,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.239,
+        "y": -2.107,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.993,
+        "y": 0.288,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.632,
+        "y": -3.102,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.065,
+        "y": 0.864,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.607,
+        "y": 1.119,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 4.177,
+        "y": -3.363,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 9.066,
+        "y": -2.83,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.347,
+        "y": 1.549,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.982,
+        "y": -1.453,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.424,
+        "y": -1.933,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 2.925,
+        "y": 2.5,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 1.875,
+        "y": -0.727,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 5.511,
+        "y": -0.903,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.815,
+        "y": -0.922,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 3.18,
+        "y": -1.557,
+        "category": "Polusi Tinggi"
+      },
+      {
+        "x": 0.94,
+        "y": -2.217,
+        "category": "Polusi Tinggi"
+      }
+    ]
+  },
+  "regression": {
+    "rows": 150000,
+    "train_rows": 120000,
+    "test_rows": 30000,
+    "raw_features_count": 11,
+    "encoded_features_count": 12,
+    "encoded_columns": [
+      "Net_Profit_Margin (%)",
+      "Burn_Rate_Ratio",
+      "Transaction_Count",
+      "Avg_Historical_Rating",
+      "Review_Volatility",
+      "Business_Tenure_Months",
+      "Repeat_Order_Rate (%)",
+      "Digital_Adoption_Score",
+      "Location_Competitiveness",
+      "Sentiment_Score",
+      "Peak_Hour_Latency_Low",
+      "Peak_Hour_Latency_Med"
+    ],
+    "experiments": [
+      {
+        "scenario": "Baseline Model",
+        "features_count": 12,
+        "features": [
+          "Net_Profit_Margin (%)",
+          "Burn_Rate_Ratio",
+          "Transaction_Count",
+          "Avg_Historical_Rating",
+          "Review_Volatility",
+          "Business_Tenure_Months",
+          "Repeat_Order_Rate (%)",
+          "Digital_Adoption_Score",
+          "Location_Competitiveness",
+          "Sentiment_Score",
+          "Peak_Hour_Latency_Low",
+          "Peak_Hour_Latency_Med"
+        ],
+        "mae": 3050575.76,
+        "rmse": 4280021.09,
+        "r2": 0.3351,
+        "is_best": false
+      },
+      {
+        "scenario": "Filter Method",
+        "features_count": 5,
+        "features": [
+          "Transaction_Count",
+          "Business_Tenure_Months",
+          "Digital_Adoption_Score",
+          "Repeat_Order_Rate (%)",
+          "Avg_Historical_Rating"
+        ],
+        "mae": 3049812.59,
+        "rmse": 4276734.81,
+        "r2": 0.3361,
+        "is_best": true
+      },
+      {
+        "scenario": "Embedded Method",
+        "features_count": 5,
+        "features": [
+          "Transaction_Count",
+          "Burn_Rate_Ratio",
+          "Repeat_Order_Rate (%)",
+          "Review_Volatility",
+          "Avg_Historical_Rating"
+        ],
+        "mae": 3050575.76,
+        "rmse": 4280021.09,
+        "r2": 0.3351,
+        "is_best": false
+      },
+      {
+        "scenario": "Wrapper Method (RFE)",
+        "features_count": 5,
+        "features": [
+          "Burn_Rate_Ratio",
+          "Transaction_Count",
+          "Review_Volatility",
+          "Repeat_Order_Rate (%)",
+          "Peak_Hour_Latency_Med"
+        ],
+        "mae": 3050575.76,
+        "rmse": 4280021.09,
+        "r2": 0.3351,
+        "is_best": false
+      }
+    ],
+    "feature_importances": [
+      {
+        "feature": "Transaction_Count",
+        "importance": 0.9981
+      },
+      {
+        "feature": "Burn_Rate_Ratio",
+        "importance": 0.001
+      },
+      {
+        "feature": "Repeat_Order_Rate (%)",
+        "importance": 0.0004
+      },
+      {
+        "feature": "Review_Volatility",
+        "importance": 0.0004
+      },
+      {
+        "feature": "Avg_Historical_Rating",
+        "importance": 0.0
+      },
+      {
+        "feature": "Net_Profit_Margin (%)",
+        "importance": 0.0
+      },
+      {
+        "feature": "Business_Tenure_Months",
+        "importance": 0.0
+      },
+      {
+        "feature": "Digital_Adoption_Score",
+        "importance": 0.0
+      },
+      {
+        "feature": "Location_Competitiveness",
+        "importance": 0.0
+      },
+      {
+        "feature": "Sentiment_Score",
+        "importance": 0.0
+      },
+      {
+        "feature": "Peak_Hour_Latency_Low",
+        "importance": 0.0
+      },
+      {
+        "feature": "Peak_Hour_Latency_Med",
+        "importance": 0.0
+      }
+    ]
+  }
+}

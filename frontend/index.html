@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15170f">
+  <title>Overview — AgroControl ML Dashboard</title>
+  <meta name="description" content="AgroControl ML Dashboard — Spatial UI & Glassmorphism untuk Classification, Clustering, dan Regression.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#overview" aria-label="AgroControl ML Dashboard">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><strong>AgroControl</strong><small>ML WORKSPACE</small></span>
+      </a>
+
+      <div class="workspace-switch">
+        <div class="workspace-avatar">AC</div>
+        <div class="workspace-meta"><strong>AgroControl ML</strong><small>Spatial Analytics</small></div>
+        <span class="chevron">⌄</span>
+      </div>
+
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="nav-list" aria-label="Navigasi utama">
+        <button class="nav-item active" data-page="overview"><span class="nav-icon">◫</span><span>Overview</span></button>
+        <button class="nav-item" data-page="classification"><span class="nav-icon">▦</span><span>Classification</span><em>01</em></button>
+        <button class="nav-item" data-page="clustering"><span class="nav-icon">◉</span><span>Clustering</span><em>02</em></button>
+        <button class="nav-item" data-page="regression"><span class="nav-icon">⌁</span><span>Regression</span><em>03</em></button>
+      </nav>
+
+      <div class="nav-label">DATA MANAGEMENT</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-page="datasets"><span class="nav-icon">▤</span><span>Dataset Explorer</span></button>
+      </nav>
+
+      <div class="sidebar-spacer"></div>
+      <div class="help-card">
+        <div class="help-spark">✳</div>
+        <strong>Live FastAPI Backend</strong>
+        <p>Semua prediksi dan evaluasi terhubung langsung ke model scikit-learn.</p>
+        <button data-page="datasets" class="help-link">Explore datasets <span>↗</span></button>
+      </div>
+      <div class="sidebar-user">
+        <div class="user-avatar">ML</div>
+        <div><strong>AgroControl Team</strong><small>Machine Learning Project</small></div>
+        <span class="more">•••</span>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumbs"><span>AgroControl</span><b>/</b><strong id="breadcrumb">Overview</strong></div>
+        <div class="top-actions">
+          <span class="system-status" id="apiStatusPill"><i></i> <span id="apiStatusText">Menghubungkan API...</span></span>
+          <button class="icon-button" id="refreshDataBtn" title="Muat ulang metrik dari backend" aria-label="Muat ulang data">↻</button>
+          <button class="mobile-menu" id="mobileMenu" aria-label="Buka navigasi">☰</button>
+        </div>
+      </header>
+
+      <div class="page-wrap">
+        <!-- ================= OVERVIEW ================= -->
+        <section class="page active" id="page-overview">
+          <div class="welcome-row">
+            <div>
+              <div class="eyebrow">AGROCONTROL SPATIAL ANALYTICS</div>
+              <h1>Good to see you.</h1>
+              <p>Pusat kendali interaktif untuk eksperimen Classification, Clustering, dan Regression.</p>
+            </div>
+            <div class="date-chip"><span>◷</span><span id="todayDate">16 Desember 2026</span></div>
+          </div>
+
+          <div class="hero-panel">
+            <div class="hero-content">
+              <div class="hero-kicker"><span class="live-dot"></span> AGROCONTROL · MACHINE LEARNING SUITE</div>
+              <h2>Turn data into<br><span>perspective.</span></h2>
+              <p>Jelajahi tiga pendekatan machine learning dalam satu workspace — klasifikasi varietas kacang kering, segmentasi kualitas udara, hingga prediksi pendapatan UMKM.</p>
+              <button class="primary-button" data-page="classification">Mulai Prediksi <span>↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+              <div class="core-node"><span>ML</span></div>
+              <div class="orbit-node node-a">01</div><div class="orbit-node node-b">02</div><div class="orbit-node node-c">03</div>
+              <div class="art-label label-a">CLASSIFY</div><div class="art-label label-b">CLUSTER</div><div class="art-label label-c">PREDICT</div>
+            </div>
+            <div class="hero-bottom"><span>Spatial UI + Glassmorphism</span><span>FastAPI Integrated <b>↗</b></span></div>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">PROJECT SUMMARY</div><h2>Workspace overview</h2></div><span class="muted-note">LIVE METRICS</span></div>
+          <div class="stat-grid">
+            <article class="stat-card">
+              <div class="stat-top"><span>Classification Accuracy</span><span class="stat-icon blue">▦</span></div>
+              <strong id="ovClsAcc">89.66%</strong>
+              <small>Original Decision Tree (16 fitur)</small>
+              <div class="stat-foot"><span class="mini-bars"><i></i><i></i><i></i></span><span>F1 Macro: <b id="ovClsF1">91.09%</b></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Clustering Silhouette</span><span class="stat-icon green">◉</span></div>
+              <strong id="ovCluSil">0.2425</strong>
+              <small>K-Means k=3 (6.941 data bersih)</small>
+              <div class="stat-foot"><span class="stat-dot green-dot"></span><span>CH Index: <b id="ovCluCh">3,371.09</b></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Regression Best R²</span><span class="stat-icon violet">⌁</span></div>
+              <strong id="ovRegR2">0.3361</strong>
+              <small>Decision Tree Filter Method (5 fitur)</small>
+              <div class="stat-foot"><span class="stat-dot violet-dot"></span><span>MAE: <b id="ovRegMae">3.05M</b></span></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span>Backend Status</span><span class="stat-icon amber">✳</span></div>
+              <strong class="status-word" id="ovBackendWord">Checking</strong>
+              <small>FastAPI + joblib inference</small>
+              <div class="stat-foot"><span class="status-pill"><i></i> <span id="ovBackendDetail">Memeriksa endpoint</span></span></div>
+            </article>
+          </div>
+
+          <div class="section-heading"><div><div class="eyebrow">MODEL WORKSPACE</div><h2>Explore your models</h2><p>Pilih modul untuk melihat evaluasi dan menjalankan prediksi langsung.</p></div><span class="count-label">03 MODULES</span></div>
+          <div class="module-grid">
+            <button class="module-card classification-card" data-page="classification">
+              <div class="module-head"><span class="module-symbol">▦</span><span class="module-arrow">↗</span></div>
+              <div class="module-type">SUPERVISED LEARNING</div>
+              <h3>Classification</h3>
+              <p>Dry Bean Dataset · Decision Tree (7 kelas)</p>
+              <div class="module-bottom"><span>Buka prediksi</span><span>01 / 03</span></div>
+            </button>
+            <button class="module-card clustering-card" data-page="clustering">
+              <div class="module-head"><span class="module-symbol">◉</span><span class="module-arrow">↗</span></div>
+              <div class="module-type">UNSUPERVISED LEARNING</div>
+              <h3>Clustering</h3>
+              <p>Air Quality UCI · K-Means (3 tingkat polusi)</p>
+              <div class="module-bottom"><span>Buka segmentasi</span><span>02 / 03</span></div>
+            </button>
+            <button class="module-card regression-card" data-page="regression">
+              <div class="module-head"><span class="module-symbol">⌁</span><span class="module-arrow">↗</span></div>
+              <div class="module-type">SUPERVISED LEARNING</div>
+              <h3>Regression</h3>
+              <p>Synthetic UMKM · Decision Tree Regressor</p>
+              <div class="module-bottom"><span>Buka estimasi</span><span>03 / 03</span></div>
+            </button>
+          </div>
+
+          <div class="lower-grid">
+            <article class="panel composition-panel">
+              <div class="panel-heading"><div><h3>Perbandingan Performa Model</h3><p>Skor utama masing-masing model (skala 0–100%)</p></div><span class="subtle-tag">MODEL BENCHMARK</span></div>
+              <div class="chart-wrap"><canvas id="overviewCompareChart" aria-label="Grafik perbandingan model"></canvas></div>
+              <small class="chart-note">Classification menggunakan Accuracy (89.66%), Clustering menggunakan Silhouette (24.25%), dan Regression menggunakan R² (33.61%).</small>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Datasets in this project</h3><p>Ringkasan sumber data aktual</p></div><button class="text-button" data-page="datasets">View all ↗</button></div>
+              <div class="dataset-mini-list">
+                <div class="dataset-mini"><span class="dataset-badge bean">▦</span><div><strong>Dry Bean Dataset</strong><small>Classification · 13,543 baris bersih · 16 fitur</small></div><span class="dataset-state">Active</span></div>
+                <div class="dataset-mini"><span class="dataset-badge air">◉</span><div><strong>Air Quality UCI</strong><small>Clustering · 6,941 baris bersih · 12 fitur</small></div><span class="dataset-state">Active</span></div>
+                <div class="dataset-mini"><span class="dataset-badge umkm">⌁</span><div><strong>Synthetic UMKM Data</strong><small>Regression · 150,000 baris · 11 fitur (12 encoded)</small></div><span class="dataset-state">Active</span></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= CLASSIFICATION ================= -->
+        <section class="page" id="page-classification">
+          <div class="page-intro">
+            <div>
+              <div class="eyebrow">MODEL 01 · SUPERVISED LEARNING</div>
+              <h1>Classification — Dry Bean</h1>
+              <p>Identifikasi 7 varietas kacang kering berdasarkan 16 fitur morfologi menggunakan Decision Tree Classifier.</p>
+            </div>
+            <span class="model-badge blue-badge">Decision Tree Classifier</span>
+          </div>
+
+          <div class="detail-hero blue-detail">
+            <div>
+              <span class="detail-kicker">DRY BEAN DATASET</span>
+              <h2>Recognize the<br>patterns in every bean.</h2>
+              <p>Skenario Original Decision Tree menghasilkan akurasi tertinggi 89.66% pada 2.709 data uji.</p>
+            </div>
+            <div class="bean-art"><span>✳</span><span>✳</span><span>✳</span><span>✳</span><span>✳</span></div>
+          </div>
+
+          <div class="stat-grid three-stats">
+            <article class="stat-card"><div class="stat-top"><span>Dataset bersih</span><span class="stat-icon blue">▤</span></div><strong>13,543</strong><small>Dari 13.611 baris (68 duplikat dihapus)</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Input features</span><span class="stat-icon violet">⌗</span></div><strong>16</strong><small>Fitur numerik geometri biji</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Best Accuracy</span><span class="stat-icon green">◎</span></div><strong id="clsBestAcc">89.66%</strong><small>Macro F1-Score: <span id="clsBestF1">91.09%</span></small></article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Prediksi Varietas Kacang (Live Inference)</h3><p>Masukkan 16 fitur fisik kacang atau gunakan tombol contoh data</p></div>
+              <div class="btn-group">
+                <button type="button" class="ghost-btn" id="clsSampleBtn">Isi Contoh Data</button>
+                <button type="button" class="ghost-btn" id="clsResetBtn">Reset</button>
+              </div>
+            </div>
+            <form id="clsForm" class="predict-form">
+              <div class="form-grid four-col" id="clsInputsGrid"></div>
+              <div class="form-actions">
+                <button type="submit" class="primary-button" id="clsSubmitBtn">Prediksi Varietas <span>→</span></button>
+              </div>
+            </form>
+            <div id="clsError" class="error-banner hidden"></div>
+            <div id="clsResult" class="result-card hidden"></div>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Perbandingan 4 Skenario Eksperimen</h3><p>Hasil evaluasi aktual pada data uji (2.709 sampel)</p></div><span class="subtle-tag">BENCHMARK</span></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Skenario</th><th>Fitur</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1-Score</th></tr></thead>
+                  <tbody id="clsExperimentsBody"></tbody>
+                </table>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Grafik Perbandingan Skenario</h3><p>Accuracy vs Macro F1-Score</p></div></div>
+              <div class="chart-wrap"><canvas id="clsExpChart" aria-label="Grafik eksperimen klasifikasi"></canvas></div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Confusion Matrix (Original Decision Tree)</h3><p>Baris = Aktual · Kolom = Prediksi</p></div><span class="subtle-tag">TEST SET (2,709)</span></div>
+              <div class="table-wrap" id="clsConfusionMatrixWrap">
+                <div class="notice"><span>ⓘ</span><p>Memuat confusion matrix dari backend...</p></div>
+              </div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Classification Report per Kelas</h3><p>Metrik aktual tiap varietas kacang</p></div></div>
+              <div class="table-wrap">
+                <table>
+                  <thead><tr><th>Varietas</th><th>Precision</th><th>Recall</th><th>F1-Score</th><th>Support</th></tr></thead>
+                  <tbody id="clsReportBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= CLUSTERING ================= -->
+        <section class="page" id="page-clustering">
+          <div class="page-intro">
+            <div>
+              <div class="eyebrow">MODEL 02 · UNSUPERVISED LEARNING</div>
+              <h1>Clustering — Air Quality</h1>
+              <p>Segmentasi kondisi kualitas udara menggunakan K-Means (k=3) dengan StandardScaler pada 12 fitur sensor dan cuaca.</p>
+            </div>
+            <span class="model-badge green-badge">K-Means · k = 3</span>
+          </div>
+
+          <div class="detail-hero green-detail">
+            <div>
+              <span class="detail-kicker">AIR QUALITY UCI</span>
+              <h2>Understand the<br>air around us.</h2>
+              <p>Label cluster ditentukan secara dinamis berdasarkan rata-rata CO(GT): Low, Medium, dan High Pollution.</p>
+            </div>
+            <div class="cluster-art"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+
+          <div class="stat-grid three-stats">
+            <article class="stat-card"><div class="stat-top"><span>Data bersih</span><span class="stat-icon green">◉</span></div><strong>6,941</strong><small>Low, Medium, High Pollution (k=3)</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Silhouette score</span><span class="stat-icon blue">◎</span></div><strong id="cluSilScore">0.2425</strong><small>Evaluasi final k = 3</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Input features</span><span class="stat-icon violet">⌗</span></div><strong>12</strong><small>Sensor & cuaca (tanpa kolom Hour)</small></article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Prediksi Kategori Polusi (Live Inference)</h3><p>Masukkan 12 nilai sensor kualitas udara & cuaca untuk memprediksi cluster dan posisi PCA</p></div>
+              <div class="btn-group">
+                <button type="button" class="ghost-btn" id="cluSampleLowBtn">Contoh Rendah</button>
+                <button type="button" class="ghost-btn" id="cluSampleHighBtn">Contoh Tinggi</button>
+              </div>
+            </div>
+            <form id="cluForm" class="predict-form">
+              <div class="form-grid four-col" id="cluInputsGrid"></div>
+              <div class="form-actions">
+                <button type="submit" class="primary-button" id="cluSubmitBtn">Prediksi Cluster <span>→</span></button>
+              </div>
+            </form>
+            <div id="cluError" class="error-banner hidden"></div>
+            <div id="cluResult" class="result-card hidden"></div>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Elbow Method (Inertia)</h3><p>Perbandingan jumlah cluster (k = 2–8)</p></div><span class="subtle-tag">K = 2–8</span></div>
+              <div class="chart-wrap"><canvas id="elbowChart" aria-label="Grafik inertia cluster"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Model quality (k = 3)</h3><p>Metrik evaluasi clustering dari notebook</p></div></div>
+              <div class="quality-list" id="cluQualityList">
+                <div><span>Silhouette Score</span><b>0.2425</b><small>Semakin tinggi semakin baik.</small></div>
+                <div><span>Davies-Bouldin Index</span><b>1.3701</b><small>Semakin rendah semakin baik.</small></div>
+                <div><span>Calinski-Harabasz Index</span><b>3,371.09</b><small>Semakin tinggi semakin baik.</small></div>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Cluster profile</h3><p>Rata-rata variabel utama pada setiap kategori hasil K-Means</p></div><span class="subtle-tag">MEAN VALUES</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Kategori Cluster</th><th>Jumlah Data</th><th>CO (GT)</th><th>C6H6 (GT)</th><th>NOx (GT)</th><th>NO2 (GT)</th><th>Temperature (°C)</th></tr></thead>
+                <tbody id="cluProfileBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Distribusi Jumlah Cluster</h3><p>Proporsi observasi per kategori polusi</p></div></div>
+              <div class="chart-wrap"><canvas id="cluDistChart" aria-label="Grafik distribusi cluster"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Visualisasi PCA 2D</h3><p>Sebaran cluster pada dua komponen utama + titik prediksi baru</p></div></div>
+              <div class="chart-wrap"><canvas id="cluPcaChart" aria-label="Grafik scatter PCA"></canvas></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= REGRESSION ================= -->
+        <section class="page" id="page-regression">
+          <div class="page-intro">
+            <div>
+              <div class="eyebrow">MODEL 03 · SUPERVISED LEARNING</div>
+              <h1>Regression — Synthetic UMKM</h1>
+              <p>Memprediksi Monthly Revenue bisnis UMKM menggunakan DecisionTreeRegressor(max_depth=5, random_state=42).</p>
+            </div>
+            <span class="model-badge violet-badge">Decision Tree Regressor</span>
+          </div>
+
+          <div class="detail-hero violet-detail">
+            <div>
+              <span class="detail-kicker">SYNTHETIC UMKM DATA</span>
+              <h2>Make revenue<br>more predictable.</h2>
+              <p>Membandingkan model Baseline (12 fitur encoded) dengan Filter, Embedded, dan Wrapper (RFE).</p>
+            </div>
+            <div class="revenue-art"><div class="revenue-line"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span>MONTHLY<br>REVENUE</span></div>
+          </div>
+
+          <div class="stat-grid three-stats">
+            <article class="stat-card"><div class="stat-top"><span>Dataset rows</span><span class="stat-icon violet">▤</span></div><strong>150,000</strong><small>Split 80:20 (120k train / 30k test)</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Best R² (Filter)</span><span class="stat-icon blue">◎</span></div><strong>0.3361</strong><small>Baseline R²: 0.3351</small></article>
+            <article class="stat-card"><div class="stat-top"><span>Best MAE (Filter)</span><span class="stat-icon amber">↕</span></div><strong class="compact-number">3.05M</strong><small>3,049,812.59</small></article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading">
+              <div><h3>Prediksi Monthly Revenue (Live Inference)</h3><p>Masukkan karakteristik bisnis UMKM untuk mengestimasi pendapatan bulanan</p></div>
+              <div class="btn-group">
+                <button type="button" class="ghost-btn" id="regSampleBtn">Isi Contoh UMKM</button>
+              </div>
+            </div>
+            <form id="regForm" class="predict-form">
+              <div class="form-grid four-col" id="regInputsGrid"></div>
+              <div class="form-actions">
+                <label class="inline-select">
+                  <span>Model:</span>
+                  <select id="regModelVariant">
+                    <option value="filter">Filter Method (5 fitur · R² 0.3361)</option>
+                    <option value="baseline">Baseline Model (12 fitur · R² 0.3351)</option>
+                  </select>
+                </label>
+                <button type="submit" class="primary-button" id="regSubmitBtn">Prediksi Revenue <span>→</span></button>
+              </div>
+            </form>
+            <div id="regError" class="error-banner hidden"></div>
+            <div id="regResult" class="result-card hidden"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><div><h3>Model comparison</h3><p>Perbandingan baseline dan 3 metode feature selection</p></div><span class="subtle-tag">TEST SET (30,000)</span></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Experiment</th><th>Features</th><th>MAE</th><th>RMSE</th><th>R² Score</th></tr></thead>
+                <tbody id="regExperimentsBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3>R² score comparison</h3><p>Semakin tinggi semakin baik</p></div></div>
+              <div class="chart-wrap"><canvas id="regressionChart" aria-label="Grafik perbandingan R2"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3>Selected features</h3><p>5 fitur terpilih pada masing-masing metode</p></div></div>
+              <div class="feature-groups">
+                <div><b>Filter Method (Terbaik · R² 0.3361)</b><p>Transaction_Count · Business_Tenure_Months · Digital_Adoption_Score · Repeat_Order_Rate (%) · Avg_Historical_Rating</p></div>
+                <div><b>Embedded Method</b><p>Transaction_Count · Burn_Rate_Ratio · Repeat_Order_Rate (%) · Review_Volatility · Avg_Historical_Rating</p></div>
+                <div><b>Wrapper Method (RFE)</b><p>Burn_Rate_Ratio · Transaction_Count · Review_Volatility · Repeat_Order_Rate (%) · Digital_Adoption_Score</p></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ================= DATASET EXPLORER ================= -->
+        <section class="page" id="page-datasets">
+          <div class="page-intro">
+            <div>
+              <div class="eyebrow">DATA MANAGEMENT</div>
+              <h1>Dataset Explorer</h1>
+              <p>Inspeksi langsung preview baris data, statistik deskriptif, dan distribusi kelas/cluster dari backend.</p>
+            </div>
+            <span class="model-badge neutral-badge">03 DATA SOURCES</span>
+          </div>
+
+          <div class="dataset-cards" id="datasetCardsGrid">
+            <article class="dataset-card dataset-selector active" data-ds="dry_bean">
+              <div class="dataset-card-top"><span class="dataset-badge bean">▦</span><span class="dataset-state">Dry_Bean_Dataset.xlsx</span></div>
+              <span class="module-type">CLASSIFICATION</span>
+              <h3>Dry Bean Dataset</h3>
+              <p>Karakteristik fisik biji untuk klasifikasi tujuh varietas.</p>
+              <div class="dataset-numbers"><div><b>13,543</b><small>Clean Rows</small></div><div><b>16</b><small>Features</small></div><div><b>7</b><small>Classes</small></div></div>
+            </article>
+            <article class="dataset-card dataset-selector" data-ds="air_quality">
+              <div class="dataset-card-top"><span class="dataset-badge air">◉</span><span class="dataset-state">AirQualityUCI.csv</span></div>
+              <span class="module-type">CLUSTERING</span>
+              <h3>Air Quality UCI</h3>
+              <p>Pengukuran sensor kualitas udara dan variabel lingkungan.</p>
+              <div class="dataset-numbers"><div><b>6,941</b><small>Clean Rows</small></div><div><b>12</b><small>Features</small></div><div><b>3</b><small>Clusters</small></div></div>
+            </article>
+            <article class="dataset-card dataset-selector" data-ds="umkm">
+              <div class="dataset-card-top"><span class="dataset-badge umkm">⌁</span><span class="dataset-state">synthetic_umkm_data.csv</span></div>
+              <span class="module-type">REGRESSION</span>
+              <h3>Synthetic UMKM Data</h3>
+              <p>Data sintetis bisnis untuk memprediksi Monthly Revenue.</p>
+              <div class="dataset-numbers"><div><b>150,000</b><small>Rows</small></div><div><b>12</b><small>Encoded inputs</small></div><div><b>1</b><small>Target</small></div></div>
+            </article>
+          </div>
+
+          <div class="two-col">
+            <article class="panel">
+              <div class="panel-heading"><div><h3 id="dsDistTitle">Distribusi Kelas / Kategori</h3><p id="dsDistSubtitle">Klik kartu dataset di atas untuk mengganti dataset</p></div></div>
+              <div class="chart-wrap"><canvas id="dsDistChart" aria-label="Grafik distribusi dataset"></canvas></div>
+            </article>
+            <article class="panel">
+              <div class="panel-heading"><div><h3 id="dsStatsTitle">Statistik Deskriptif</h3><p>Count, Mean, Std, Min, Median, Max</p></div></div>
+              <div class="table-wrap max-h-table">
+                <table>
+                  <thead><tr><th>Fitur</th><th>Mean</th><th>Std</th><th>Min</th><th>Median</th><th>Max</th></tr></thead>
+                  <tbody id="dsStatsBody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+
+          <div class="panel">
+            <div class="panel-heading"><div><h3 id="dsPreviewTitle">Preview Dataset (15 Baris Pertama)</h3><p id="dsPreviewMeta">Data bersih sesuai preprocessing notebook</p></div></div>
+            <div class="table-wrap" id="dsPreviewWrap">
+              <div class="notice"><span>ⓘ</span><p>Memuat preview dataset dari backend...</p></div>
+            </div>
+          </div>
+        </section>
+
+        <footer class="footer"><span>© 2026 AgroControl · MACHINE LEARNING WORKSPACE</span><span>Spatial UI + Glassmorphism <b>✳</b></span></footer>
+      </div>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
